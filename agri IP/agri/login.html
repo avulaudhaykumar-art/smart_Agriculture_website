@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Smart Agri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main style="max-width:380px;margin-top:40px">
+  <h2>Sign in to Smart Agri</h2>
+  <div class="box">
+    <h3>Log in</h3>
+    <label>Username, email or phone <input id="id"></label>
+    <label>Password <input id="pass" type="password"></label>
+    <button id="loginBtn">Log in</button>
+  </div>
+  <div class="box">
+    <h3>Create account</h3>
+    <label>Username <input id="name"></label>
+    <label>Email <input id="email" type="email"></label>
+    <label>Phone (10 digits) <input id="phone" type="tel"></label>
+    <label>Password (6+ characters) <input id="newPass" type="password"></label>
+    <button id="otpBtn">Get demo OTP</button>
+    <label>OTP <input id="otp"></label>
+    <button id="signupBtn">Create account</button>
+  </div>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const say = text => $("msg").textContent = text;
+const getUsers = () => JSON.parse(localStorage.getItem("users") || "[]");
+let sent = null;
+
+if (location.search === "?logout") localStorage.removeItem("currentUser");
+
+async function hash(text) {
+  const data = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(data), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function enter(name) {
+  localStorage.setItem("currentUser", name);
+  location.href = "index.html";
+}
+
+$("otpBtn").onclick = () => {
+  const phone = $("phone").value.trim();
+  if (!/^\d{10}$/.test(phone)) return say("Enter a 10-digit phone number.");
+  sent = { phone, code: String(Math.floor(100000 + Math.random() * 900000)) };
+  say("Demo OTP (not sent by SMS): " + sent.code);
+};
+
+$("signupBtn").onclick = async () => {
+  const name = $("name").value.trim().toLowerCase();
+  const email = $("email").value.trim().toLowerCase();
+  const phone = $("phone").value.trim();
+  const pass = $("newPass").value;
+  if (!/^[a-z0-9_]{3,}$/.test(name)) return say("Username: 3 or more letters, numbers or _");
+  if (!/^\S+@\S+\.\S+$/.test(email)) return say("Enter a valid email.");
+  if (pass.length < 6) return say("Password needs 6 or more characters.");
+  if (!sent || sent.phone !== phone || sent.code !== $("otp").value.trim()) return say("Get an OTP and enter it correctly.");
+  const users = getUsers();
+  if (users.some(u => u.name === name || u.email === email || u.phone === phone))
+    return say("That username, email or phone is already registered.");
+  const salt = String(Math.random());
+  users.push({ name, email, phone, salt, pass: await hash(salt + pass) });
+  localStorage.setItem("users", JSON.stringify(users));
+  enter(name);
+};
+
+$("loginBtn").onclick = async () => {
+  const id = $("id").value.trim().toLowerCase();
+  const user = getUsers().find(u => [u.name, u.email, u.phone].includes(id));
+  if (user && user.pass === await hash(user.salt + $("pass").value)) enter(user.name);
+  else say("Wrong details. Check them or create an account.");
+};
+</script>
+<script src="loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Agri</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  if (!localStorage.getItem("currentUser")) location.replace("login.html");
+</script>
+</head>
+<body>
+<header>
+  <h1>Smart Agri</h1>
+  <p>Farm help in one place.</p>
+  <nav>
+    <a href="predict.html">Crop prediction</a>
+    <a href="shop.html">Machines and fertilizers</a>
+    <a href="schemes.html">Govt schemes</a>
+    <a href="market.html">Market prices</a>
+    <a href="login.html?logout">Logout</a>
+  </nav>
+</header>
+<main>
+  <section>
+    <h2>Choose a service</h2>
+    <div class="grid">
+      <a class="box page-link" href="predict.html"><b>Crop prediction</b><br><span>Find crops suited to your district and weather.</span></a>
+      <a class="box page-link" href="shop.html"><b>Machines and fertilizers</b><br><span>Rent or buy farm equipment and supplies.</span></a>
+      <a class="box page-link" href="schemes.html"><b>Government schemes</b><br><span>Search farmer support schemes.</span></a>
+      <a class="box page-link" href="market.html"><b>Market prices</b><br><span>Compare prices and check an offer.</span></a>
+    </div>
+  </section>
+</main>
+<script src="loader.js"></script>
+</body>
+</html>

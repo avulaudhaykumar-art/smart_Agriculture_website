@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government Schemes - Smart Agri</title>
+<link rel="stylesheet" href="style.css">
+<script>if (!localStorage.getItem("currentUser")) location.replace("login.html");</script>
+</head>
+<body>
+<header>
+  <h1>Smart Agri</h1>
+  <p>Government schemes</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="predict.html">Crop prediction</a>
+    <a href="shop.html">Machines and fertilizers</a>
+    <a href="schemes.html" aria-current="page">Govt schemes</a>
+    <a href="market.html">Market prices</a>
+    <a href="login.html?logout">Logout</a>
+  </nav>
+</header>
+<main>
+<section>
+  <h2>Government schemes</h2>
+  <input id="search" placeholder="Search, e.g. insurance or loan">
+  <div id="schemeList"></div>
+  <p class="note">Rules change. Confirm on the official portal or at your agriculture office.</p>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

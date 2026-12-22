@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Prices - Smart Agri</title>
+<link rel="stylesheet" href="style.css">
+<script>if (!localStorage.getItem("currentUser")) location.replace("login.html");</script>
+</head>
+<body>
+<header>
+  <h1>Smart Agri</h1>
+  <p>Market prices and price check</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="predict.html">Crop prediction</a>
+    <a href="shop.html">Machines and fertilizers</a>
+    <a href="schemes.html">Govt schemes</a>
+    <a href="market.html" aria-current="page">Market prices</a>
+    <a href="login.html?logout">Logout</a>
+  </nav>
+</header>
+<main>
+<section>
+  <h2>Market prices and price check</h2>
+  <p class="note">Sample prices in ₹ per quintal, not live rates.</p>
+  <div class="row">
+    <label>Crop <select id="mCrop"></select></label>
+    <label>Your market <select id="mDistrict"></select></label>
+    <label>Price offered to you <input id="offer" type="number" min="1"></label>
+    <button id="checkBtn">Check price</button>
+  </div>
+  <p id="verdict" role="status"></p>
+  <table><thead><tr><th>Market</th><th>₹ / quintal</th></tr></thead><tbody id="prices"></tbody></table>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

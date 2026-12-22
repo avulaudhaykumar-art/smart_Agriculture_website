@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machines and Fertilizers - Smart Agri</title>
+<link rel="stylesheet" href="style.css">
+<script>if (!localStorage.getItem("currentUser")) location.replace("login.html");</script>
+</head>
+<body>
+<header>
+  <h1>Smart Agri</h1>
+  <p>Machines and fertilizers</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="predict.html">Crop prediction</a>
+    <a href="shop.html" aria-current="page">Machines and fertilizers</a>
+    <a href="schemes.html">Govt schemes</a>
+    <a href="market.html">Market prices</a>
+    <a href="login.html?logout">Logout</a>
+  </nav>
+</header>
+<main>
+<section>
+  <h2>Machines and fertilizers</h2>
+  <div id="items" class="grid"></div>
+  <h3>Your orders</h3>
+  <ul id="orders"></ul>
+  <p id="total"></p>
+  <button id="clearBtn">Clear orders</button>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

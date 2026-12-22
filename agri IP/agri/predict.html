@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Prediction - Smart Agri</title>
+<link rel="stylesheet" href="style.css">
+<script>if (!localStorage.getItem("currentUser")) location.replace("login.html");</script>
+</head>
+<body>
+<header>
+  <h1>Smart Agri</h1>
+  <p>Crop prediction</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="predict.html" aria-current="page">Crop prediction</a>
+    <a href="shop.html">Machines and fertilizers</a>
+    <a href="schemes.html">Govt schemes</a>
+    <a href="market.html">Market prices</a>
+    <a href="login.html?logout">Logout</a>
+  </nav>
+</header>
+<main>
+<section>
+  <h2>Which crop should you grow?</h2>
+  <p class="note">Demo model with sample data. Change the values to match your field.</p>
+  <div class="row">
+    <label>District <select id="pDistrict"></select></label>
+    <label>Temperature now (°C) <input id="temp" type="number" min="0" max="55"></label>
+    <label>Expected season rain (mm) <input id="rain" type="number" min="0" max="5000"></label>
+    <button id="predictBtn">Predict crops</button>
+  </div>
+  <p id="pastInfo"></p>
+  <div id="pResult"></div>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>
