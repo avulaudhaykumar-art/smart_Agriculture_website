@@ -28,7 +28,8 @@ $("items").onclick = e => {
   if (!type) return;
   const q = Number($("q" + i).value), item = ITEMS[i];
   if (!Number.isInteger(q) || q < 1) return alert("Enter a whole number, 1 or more.");
-  pending = { text: `${type === "rent" ? "Rent" : "Buy"} ${item.name} × ${q}`, cost: q * item[type] };
+  const brand = $("brand" + i).value;
+  pending = { text: `${type === "rent" ? "Rent" : "Buy"} ${brand} ${item.name} × ${q}`, cost: q * item[type] };
   $("bInfo").textContent = `${pending.text}: ${rupees(pending.cost)}`;
   $("bMsg").textContent = "";
   $("bOk").hidden = false;

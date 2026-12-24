@@ -43,11 +43,14 @@ function drawOrders() {
 if ($("items")) {
   try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch (e) {}
   $("items").innerHTML = ITEMS.map((it, i) => `<article class="box product-card">
-    <img class="product-image" src="${ITEM_IMAGE_BASE}${it.image}" alt="${it.name} illustration" loading="lazy" width="640" height="360">
+    <img class="product-image" src="${ITEM_IMAGE_BASE}${it.image}" alt="Illustration of ${it.name}; not a brand-specific product photo" loading="lazy" width="640" height="360">
     <div class="product-card-content">
       <h3>${it.name}</h3>
-      <p class="product-brand"><strong>${it.brand}</strong> · ${it.model}</p>
+      <label>Choose a brand
+        <select class="product-brand" id="brand${i}" data-i="${i}">${it.brands.map(brand => `<option${brand === it.brand ? " selected" : ""}>${brand}</option>`).join("")}</select>
+      </label>
       <p class="product-specialization">${it.specialization}</p>
+      <a class="product-image-search" id="imageSearch${i}" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(`${it.brand} ${it.name}`)}" target="_blank" rel="noopener noreferrer">Search ${it.brand} ${it.name} images on Google</a>
       <p class="product-price">${it.rent ? `Rent ${rupees(it.rent)} per ${it.unit}<br>` : ""}Buy ${rupees(it.buy)}</p>
       <label>Quantity or ${it.unit || "bags"} <input id="q${i}" type="number" min="1" value="1"></label>
       <div class="product-actions">
@@ -55,12 +58,22 @@ if ($("items")) {
       </div>
     </div>
   </article>`).join("");
+  $("items").addEventListener("change", e => {
+    const select = e.target.closest(".product-brand");
+    if (!select) return;
+    const item = ITEMS[Number(select.dataset.i)];
+    const brand = select.value;
+    const link = $("imageSearch" + select.dataset.i);
+    link.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${brand} ${item.name}`)}`;
+    link.textContent = `Search ${brand} ${item.name} images on Google`;
+  });
   $("items").onclick = e => {
     const { i, type } = e.target.dataset;
     if (!type) return;
     const q = Number($("q" + i).value), it = ITEMS[i];
     if (!Number.isInteger(q) || q < 1) return;
-    orders.push({ text: `${type === "rent" ? "Rent" : "Buy"} ${it.name} × ${q}`, cost: q * it[type] });
+    const brand = $("brand" + i).value;
+    orders.push({ text: `${type === "rent" ? "Rent" : "Buy"} ${brand} ${it.name} × ${q}`, cost: q * it[type] });
     drawOrders();
   };
   $("clearBtn").onclick = () => { orders = []; drawOrders(); };

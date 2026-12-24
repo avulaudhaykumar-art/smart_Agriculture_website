@@ -20,13 +20,13 @@ const CROPS = [
 ];
 const ITEM_IMAGE_BASE = "../../product-images/";
 const ITEMS = [
-  {name:"Tractor",brand:"Mahindra",model:"575 DI XP Plus (example)",specialization:"47 HP utility tractor suited to ploughing, haulage and everyday field work.",image:"tractor.svg",rent:900,unit:"hour",buy:650000},
-  {name:"Rotavator",brand:"Shaktiman",model:"Regular Plus (example)",specialization:"Tractor-mounted soil implement for seedbed preparation and residue mixing.",image:"rotavator.svg",rent:700,unit:"hour",buy:120000},
-  {name:"Harvester",brand:"John Deere",model:"W-series combine (example)",specialization:"Combine harvesting for grain crops; check crop and field compatibility before booking.",image:"harvester.svg",rent:2500,unit:"hour",buy:2200000},
-  {name:"Sprayer",brand:"KisanKraft",model:"Knapsack sprayer (example)",specialization:"Portable spraying for crop-protection or nutrient solutions in small and medium plots.",image:"sprayer.svg",rent:300,unit:"day",buy:4500},
-  {name:"Urea (45 kg bag)",brand:"IFFCO",model:"Neem-coated urea (example)",specialization:"Nitrogen fertilizer for crop growth; apply only at the rate and timing recommended for the crop.",image:"urea.svg",buy:267},
-  {name:"DAP (50 kg bag)",brand:"IFFCO",model:"DAP 18:46:0 (example)",specialization:"Nitrogen and phosphorus fertilizer commonly used during basal application; follow soil-test advice.",image:"dap.svg",buy:1350},
-  {name:"Vermicompost (50 kg)",brand:"TrustBasket",model:"Organic vermicompost (example)",specialization:"Organic soil amendment that adds organic matter; nutrient content can vary by batch.",image:"vermicompost.svg",buy:450}
+  {name:"Tractor",brand:"Mahindra",brands:["Mahindra","Swaraj","John Deere","Sonalika","Massey Ferguson","TAFE","Kubota"],specialization:"Utility tractors for ploughing, haulage and everyday field work; compare horsepower and implements.",image:"tractor.svg",rent:900,unit:"hour",buy:650000},
+  {name:"Rotavator",brand:"Shaktiman",brands:["Shaktiman","Fieldking","Mahindra","Sonalika","Dasmesh"],specialization:"Tractor-mounted soil implement for seedbed preparation and residue mixing; check tractor compatibility.",image:"rotavator.svg",rent:700,unit:"hour",buy:120000},
+  {name:"Harvester",brand:"John Deere",brands:["John Deere","CLAAS","New Holland","Kubota","Mahindra"],specialization:"Combine harvesting for grain crops; confirm crop, header and field compatibility.",image:"harvester.svg",rent:2500,unit:"hour",buy:2200000},
+  {name:"Sprayer",brand:"KisanKraft",brands:["KisanKraft","ASPEE","Neptune","STIHL","Jacto"],specialization:"Portable spraying for crop-protection or nutrient solutions; choose capacity and type for your plot.",image:"sprayer.svg",rent:300,unit:"day",buy:4500},
+  {name:"Urea (45 kg bag)",brand:"IFFCO",brands:["IFFCO","KRIBHCO","National Fertilizers Limited (NFL)","Rashtriya Chemicals and Fertilizers (RCF)","Chambal Fertilisers"],specialization:"Nitrogen fertilizer; check the bag label and follow soil-test and crop-specific recommendations.",image:"urea.svg",buy:267},
+  {name:"DAP (50 kg bag)",brand:"IFFCO",brands:["IFFCO","KRIBHCO","National Fertilizers Limited (NFL)","Rashtriya Chemicals and Fertilizers (RCF)","Chambal Fertilisers"],specialization:"Nitrogen and phosphorus fertilizer; verify grade on the label and follow soil-test advice.",image:"dap.svg",buy:1350},
+  {name:"Vermicompost (50 kg)",brand:"TrustBasket",brands:["TrustBasket","Ugaoo","IFFCO","Local certified producer"],specialization:"Organic soil amendment that adds organic matter; nutrient content varies by product and batch.",image:"vermicompost.svg",buy:450}
 ];
 const SCHEMES = [
   {name:"PM-KISAN",tag:"income support",text:"₹6,000 a year in three instalments to eligible landholding farmer families.",url:"https://pmkisan.gov.in"},
