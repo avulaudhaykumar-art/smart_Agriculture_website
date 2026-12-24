@@ -87,22 +87,23 @@ if ($("mCrop")) {
   $("mCrop").innerHTML = options(CROPS.map(c => c.name));
   $("mDistrict").innerHTML = options(MARKET_PLACES.map(m => m.name));
 
-  function marketRows() {
+  function selectedMarketPrice() {
     const crop = CROPS.find(c => c.name === $("mCrop").value);
-    return MARKET_PLACES.map(m => ({ name: m.name, price: Math.round(crop.price * m.factor) })).sort((a, b) => b.price - a.price);
+    const market = MARKET_PLACES.find(m => m.name === $("mDistrict").value);
+    return { name: market.name, price: Math.round(crop.price * market.factor) };
   }
   function drawPrices() {
-    $("prices").innerHTML = marketRows().map((m, i) => `<tr class="${i ? "" : "best"}"><td>${m.name}${i ? "" : " (highest)"}</td><td>${rupees(m.price)}</td></tr>`).join("");
+    const market = selectedMarketPrice();
+    $("prices").innerHTML = `<tr><td>${market.name} (selected)</td><td>${rupees(market.price)}</td></tr>`;
     $("verdict").textContent = "";
   }
   $("checkBtn").onclick = () => {
     const offer = Number($("offer").value);
     if (offer <= 0) return void ($("verdict").textContent = "Enter the price offered per quintal.");
-    const rows = marketRows();
-    const local = rows.find(m => m.name === $("mDistrict").value).price;
-    const diff = (offer - local) / local * 100;
+    const market = selectedMarketPrice();
+    const diff = (offer - market.price) / market.price * 100;
     const word = diff >= 0 ? "Good offer" : diff > -5 ? "Fair, try to negotiate" : "Low offer";
-    $("verdict").textContent = `${word}: ${diff.toFixed(1)}% compared with your market (${rupees(local)}). Highest is ${rows[0].name} at ${rupees(rows[0].price)}, before transport costs.`;
+    $("verdict").textContent = `${word}: ${diff.toFixed(1)}% compared with ${market.name} (${rupees(market.price)} per quintal).`;
   };
   $("mCrop").onchange = $("mDistrict").onchange = drawPrices;
   drawPrices();
