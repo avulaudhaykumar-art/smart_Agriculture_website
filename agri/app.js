@@ -85,11 +85,11 @@ if ($("search")) {
 // 4. Market prices and price check
 if ($("mCrop")) {
   $("mCrop").innerHTML = options(CROPS.map(c => c.name));
-  $("mDistrict").innerHTML = options(Object.keys(DISTRICTS));
+  $("mDistrict").innerHTML = options(MARKET_PLACES.map(m => m.name));
 
   function marketRows() {
     const crop = CROPS.find(c => c.name === $("mCrop").value);
-    return Object.entries(DISTRICTS).map(([name, d]) => ({ name, price: Math.round(crop.price * d.factor) })).sort((a, b) => b.price - a.price);
+    return MARKET_PLACES.map(m => ({ name: m.name, price: Math.round(crop.price * m.factor) })).sort((a, b) => b.price - a.price);
   }
   function drawPrices() {
     $("prices").innerHTML = marketRows().map((m, i) => `<tr class="${i ? "" : "best"}"><td>${m.name}${i ? "" : " (highest)"}</td><td>${rupees(m.price)}</td></tr>`).join("");

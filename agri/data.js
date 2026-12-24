@@ -8,6 +8,27 @@ const DISTRICTS = {
   Nashik:{past:[[26,650],[27,700],[26,720]], factor:1.03},
   Ludhiana:{past:[[24,600],[25,680],[24,640]], factor:0.98}
 };
+// Illustrative market multipliers only; these are not current mandi prices.
+const MARKET_PLACES = [
+  {name:"Bowenpally, Hyderabad",factor:1.04},
+  {name:"Warangal APMC",factor:1.00},
+  {name:"Nizamabad APMC",factor:1.02},
+  {name:"Karimnagar APMC",factor:1.01},
+  {name:"Khammam APMC",factor:1.00},
+  {name:"Guntur Mirchi Yard",factor:1.03},
+  {name:"Vijayawada APMC",factor:1.01},
+  {name:"Kurnool APMC",factor:0.99},
+  {name:"Anantapur APMC",factor:0.98},
+  {name:"Nashik APMC",factor:1.05},
+  {name:"Lasalgaon Onion Market",factor:1.06},
+  {name:"Pune Market Yard",factor:1.04},
+  {name:"Nagpur APMC",factor:1.02},
+  {name:"Indore Mandi",factor:1.03},
+  {name:"Ludhiana Mandi",factor:1.01},
+  {name:"Jaipur Muhana Mandi",factor:1.00},
+  {name:"Azadpur Mandi, Delhi",factor:1.07},
+  {name:"Kota Mandi",factor:0.99}
+];
 // temp and rain = ideal values, demand = 0 to 100, price = base ₹/quintal
 const CROPS = [
   {name:"Paddy",temp:28,rain:1200,demand:80,price:2350},
@@ -16,7 +37,21 @@ const CROPS = [
   {name:"Red gram",temp:28,rain:650,demand:88,price:7800},
   {name:"Groundnut",temp:28,rain:600,demand:72,price:6600},
   {name:"Wheat",temp:21,rain:500,demand:82,price:2500},
-  {name:"Turmeric",temp:27,rain:1100,demand:70,price:12500}
+  {name:"Turmeric",temp:27,rain:1100,demand:70,price:12500},
+  {name:"Soybean",temp:26,rain:750,demand:79,price:4600},
+  {name:"Chickpea (Bengal gram)",temp:22,rain:450,demand:82,price:5600},
+  {name:"Green gram (Moong)",temp:28,rain:550,demand:76,price:8000},
+  {name:"Black gram (Urad)",temp:28,rain:700,demand:77,price:7200},
+  {name:"Sorghum (Jowar)",temp:27,rain:550,demand:70,price:3200},
+  {name:"Pearl millet (Bajra)",temp:29,rain:450,demand:73,price:2600},
+  {name:"Barley",temp:20,rain:450,demand:67,price:2300},
+  {name:"Mustard",temp:20,rain:450,demand:75,price:5700},
+  {name:"Sunflower seed",temp:26,rain:600,demand:68,price:6500},
+  {name:"Sesame",temp:28,rain:500,demand:70,price:11500},
+  {name:"Onion",temp:24,rain:650,demand:85,price:2200},
+  {name:"Potato",temp:20,rain:600,demand:84,price:1800},
+  {name:"Tomato",temp:24,rain:700,demand:86,price:2000},
+  {name:"Chilli",temp:27,rain:800,demand:80,price:12000}
 ];
 const ITEMS = [
   {name:"Tractor",brand:"Mahindra",brands:["Mahindra","Swaraj","John Deere","Sonalika","Massey Ferguson","TAFE","Kubota"],specialization:"Utility tractors for ploughing, haulage and everyday field work; compare horsepower and implements.",image:"https://upload.wikimedia.org/wikipedia/commons/b/bb/Tractor_John_Deere_6320_with_front_and_rear_mower_cutting_grass.jpg",imageAlt:"John Deere tractor working in a field",photoCredit:"Petar Milošević · CC BY-SA 4.0",photoUrl:"https://commons.wikimedia.org/wiki/File:Tractor_John_Deere_6320_with_front_and_rear_mower_cutting_grass.jpg",rent:900,unit:"hour",buy:650000},
