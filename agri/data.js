@@ -18,14 +18,15 @@ const CROPS = [
   {name:"Wheat",temp:21,rain:500,demand:82,price:2500},
   {name:"Turmeric",temp:27,rain:1100,demand:70,price:12500}
 ];
+const ITEM_IMAGE_BASE = "../product-images/";
 const ITEMS = [
-  {name:"Tractor",rent:900,unit:"hour",buy:650000},
-  {name:"Rotavator",rent:700,unit:"hour",buy:120000},
-  {name:"Harvester",rent:2500,unit:"hour",buy:2200000},
-  {name:"Sprayer",rent:300,unit:"day",buy:4500},
-  {name:"Urea (45 kg bag)",buy:267},
-  {name:"DAP (50 kg bag)",buy:1350},
-  {name:"Vermicompost (50 kg)",buy:450}
+  {name:"Tractor",brand:"Mahindra",model:"575 DI XP Plus (example)",specialization:"47 HP utility tractor suited to ploughing, haulage and everyday field work.",image:"tractor.svg",rent:900,unit:"hour",buy:650000},
+  {name:"Rotavator",brand:"Shaktiman",model:"Regular Plus (example)",specialization:"Tractor-mounted soil implement for seedbed preparation and residue mixing.",image:"rotavator.svg",rent:700,unit:"hour",buy:120000},
+  {name:"Harvester",brand:"John Deere",model:"W-series combine (example)",specialization:"Combine harvesting for grain crops; check crop and field compatibility before booking.",image:"harvester.svg",rent:2500,unit:"hour",buy:2200000},
+  {name:"Sprayer",brand:"KisanKraft",model:"Knapsack sprayer (example)",specialization:"Portable spraying for crop-protection or nutrient solutions in small and medium plots.",image:"sprayer.svg",rent:300,unit:"day",buy:4500},
+  {name:"Urea (45 kg bag)",brand:"IFFCO",model:"Neem-coated urea (example)",specialization:"Nitrogen fertilizer for crop growth; apply only at the rate and timing recommended for the crop.",image:"urea.svg",buy:267},
+  {name:"DAP (50 kg bag)",brand:"IFFCO",model:"DAP 18:46:0 (example)",specialization:"Nitrogen and phosphorus fertilizer commonly used during basal application; follow soil-test advice.",image:"dap.svg",buy:1350},
+  {name:"Vermicompost (50 kg)",brand:"TrustBasket",model:"Organic vermicompost (example)",specialization:"Organic soil amendment that adds organic matter; nutrient content can vary by batch.",image:"vermicompost.svg",buy:450}
 ];
 const SCHEMES = [
   {name:"PM-KISAN",tag:"income support",text:"₹6,000 a year in three instalments to eligible landholding farmer families.",url:"https://pmkisan.gov.in"},

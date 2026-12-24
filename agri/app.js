@@ -42,10 +42,19 @@ function drawOrders() {
 }
 if ($("items")) {
   try { orders = JSON.parse(localStorage.getItem("orders")) || []; } catch (e) {}
-  $("items").innerHTML = ITEMS.map((it, i) => `<div class="box"><b>${it.name}</b><br>
-    ${it.rent ? `Rent ${rupees(it.rent)} per ${it.unit}<br>` : ""}Buy ${rupees(it.buy)}<br>
-    <label>Quantity or ${it.unit || "bags"} <input id="q${i}" type="number" min="1" value="1"></label>
-    ${it.rent ? `<button data-i="${i}" data-type="rent">Rent</button>` : ""}<button data-i="${i}" data-type="buy">Buy</button></div>`).join("");
+  $("items").innerHTML = ITEMS.map((it, i) => `<article class="box product-card">
+    <img class="product-image" src="${ITEM_IMAGE_BASE}${it.image}" alt="${it.name} illustration" loading="lazy" width="640" height="360">
+    <div class="product-card-content">
+      <h3>${it.name}</h3>
+      <p class="product-brand"><strong>${it.brand}</strong> · ${it.model}</p>
+      <p class="product-specialization">${it.specialization}</p>
+      <p class="product-price">${it.rent ? `Rent ${rupees(it.rent)} per ${it.unit}<br>` : ""}Buy ${rupees(it.buy)}</p>
+      <label>Quantity or ${it.unit || "bags"} <input id="q${i}" type="number" min="1" value="1"></label>
+      <div class="product-actions">
+        ${it.rent ? `<button data-i="${i}" data-type="rent">Rent</button>` : ""}<button data-i="${i}" data-type="buy">Buy</button>
+      </div>
+    </div>
+  </article>`).join("");
   $("items").onclick = e => {
     const { i, type } = e.target.dataset;
     if (!type) return;

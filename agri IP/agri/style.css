@@ -31,6 +31,16 @@ button:active{transform:translateY(1px)}
 .page-link:hover{transform:translateY(-3px);border-top-color:var(--grain);box-shadow:0 10px 24px rgba(36,75,49,.12)}
 .bar{height:8px;margin-top:8px;background:linear-gradient(90deg,var(--grain),#efc65c);border-radius:4px}
 #pResult,#schemeList,#items,#prices{margin-top:14px}
+#items .product-card{padding:0;overflow:hidden}
+.product-image{display:block;width:100%;height:180px;object-fit:cover;background:#edf3ea}
+.product-card-content{padding:16px}
+.product-card h3{margin:0 0 4px;font-size:1.15rem}
+.product-brand,.product-specialization,.product-price{margin:0 0 8px}
+.product-brand{color:var(--muted);font-size:.92rem}
+.product-specialization{min-height:4.2em;color:var(--ink);font-size:.92rem}
+.product-price{font-weight:800}
+.product-card label{margin-top:10px}
+.product-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #pastInfo,#verdict{min-height:24px;color:var(--muted)}
 #schemeList .box a,td a{color:var(--leaf);font-weight:700}
 #search{max-width:520px;margin-bottom:4px}
